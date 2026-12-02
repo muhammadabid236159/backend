@@ -2,12 +2,16 @@
 // DAY 8: Introduction to Express.js
 // ==========================================
 
-// 1. Express package ko import karein (NPM se install hua hai, is liye './' nahi lagaya)
+// 1. Express aur CORS package ko import karein
 const express = require('express');
+const cors = require('cors');
 
 // 2. Express ki app banayein (Ye hamara server hai)
 const app = express();
 const PORT = 3000;
+
+// CORS Enable Karein (Taake Frontend alag port/file se is API ko call kar sake)
+app.use(cors());
 
 // ------------------------------------------
 // 3. Routes (Raste) Define Karna

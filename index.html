@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend + Backend Connection (Day 8)</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 40px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        button { background: #22c55e; color: #000; border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        button:hover { background: #16a34a; }
+        .card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 10px; margin-top: 12px; }
+        .role { color: #38bdf8; font-size: 14px; margin-top: 4px; }
+        #status { margin-top: 15px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Frontend + Express Backend</h1>
+        <p>Button dabane par ye page <b>http://localhost:3000/api/users</b> se live data mangwayega:</p>
+        
+        <button onclick="loadUsers()">Backend Se Users Mangwao</button>
+        <div id="status"></div>
+        <div id="users-list"></div>
+    </div>
+
+    <script>
+        async function loadUsers() {
+            const statusDiv = document.getElementById('status');
+            const listDiv = document.getElementById('users-list');
+
+            statusDiv.innerText = "⏳ Backend se data aa raha hai...";
+            listDiv.innerHTML = "";
+
+            try {
+                // 1. Express API ko call karein
+                const response = await fetch('http://localhost:3000/api/users');
+                const result = await response.json();
+
+                statusDiv.innerText = `✅ Total ${result.count} Users mil gaye!`;
+
+                // 2. result.data (Users Array) par Loop chalayein
+                result.data.forEach(user => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <strong>#${user.id} - ${user.name}</strong>
+                        <div class="role">${user.role}</div>
+                    `;
+                    listDiv.appendChild(card);
+                });
+
+            } catch (error) {
+                statusDiv.innerText = "❌ Error: Server band hai! Pehle terminal mein 'node day8.js' chalayein.";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -12,10 +12,10 @@ app.use(express.json());
 
 // Naqli Database (In-Memory Array)
 let users = [
-    { id: 1, name: "Muhammad Abid", role: "admin",    city: "Lahore"    },
+    { id: 1, name: "Muhammad Abid", role: "admin",    city: "lahore"    },
     { id: 2, name: "Ali Khan",      role: "user",     city: "Karachi"   },
     { id: 3, name: "Sara Ahmed",    role: "admin",    city: "Islamabad" },
-    { id: 4, name: "Bilal Raza",    role: "user",     city: "Lahore"    }
+    { id: 4, name: "Bilal Raza",    role: "user",     city: "lahore"    }
 ];
 
 // =========================================
@@ -59,11 +59,11 @@ app.get('/api/users', (req, res) => {
     let result = [...users];
 
     if (role) {
-        result = result.filter(u => u.role === role);
+        result = result.filter(u => u.role.toLowerCase() === role.toLowerCase());
     }
 
     if (city) {
-        result = result.filter(u => u.city === city);
+        result = result.filter(u => u.city.toLowerCase() === city.toLowerCase());
     }
 
     res.status(200).json({
